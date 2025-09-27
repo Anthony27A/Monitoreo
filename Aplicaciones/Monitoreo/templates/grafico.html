@@ -1,0 +1,327 @@
+
+{% extends "plantilla.html"%}
+{% block contenido %}
+
+<div style="width: 15%;  margin: 0 auto;">
+  <canvas id="myChart"  width="450" height="450"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  const ctx1 = document.getElementById('myChart');
+  new Chart(ctx1, {
+    type: 'bar',
+    data: {
+      labels: {{ labels|safe }},
+      datasets: [{
+        label: 'Sensibilidad a la Contaminación',
+        data: {{ data|safe }},
+        backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56'],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: false,
+      plugins: {
+        legend: { position: 'top' },
+        title: {
+          display: true,
+          text: 'Distribución de Especies según Sensibilidad a la Contaminación'
+        }
+      }
+    }
+  });
+</script>
+<br>
+<br>
+<div style="width: 27%; margin: 0 auto;">
+    <canvas id="sensibilidadGrafico" width="400" height="400"></canvas>
+</div>
+<script>
+    const ctx11 = document.getElementById('sensibilidadGrafico');
+
+    new Chart(ctx11, {
+        type: 'pie',  
+        data: {
+            labels: {{ sensibilidad_labels|safe }},  
+            datasets: [{
+                label: 'Sensibilidad a la Contaminación',
+                data: {{ sensibilidad_data|safe }},  
+                backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4CAF50', '#FFA726'],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'top' },
+                title: {
+                    display: true,
+                    text: 'Cantidad de Especies por Sensibilidad a la Contaminación'
+                }
+            }
+        }
+    });
+</script>
+<br>
+<br>
+<div style="width: 15%; margin: 0 auto;">
+  <canvas id="Especie"  width="450" height="450"></canvas>
+</div>
+
+<script>
+  const ctx3 = document.getElementById('Especie');
+  new Chart(ctx3, {
+    type: 'bar',
+    data: {
+      labels: {{ especie_labels|safe }},
+      datasets: [{
+        label: 'Cantidad de Árboles',
+        data: {{ especie_data|safe }},
+        backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4CAF50', '#FFA726'],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: false,
+      plugins: {
+        legend: { position: 'top' },
+        title: {
+          display: true,
+          text: 'Cantidad de Árboles por Especie'
+        }
+      }
+    }
+  });
+</script>
+<br>
+<div style="width: 17%; margin: 0 auto;">
+  <canvas id="Arbol"  width="450" height="450"></canvas>
+</div>
+<script>
+ const ctx4 = document.getElementById('Arbol');
+
+  new Chart(ctx4, {
+    type: 'pie',
+    data: {
+      labels: {{ ubicacion_labels|safe }},  
+      datasets: [{
+        label: 'Cantidad de Árboles',
+        data: {{ ubicacion_data|safe }},    
+        backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4CAF50', '#FFA726'],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: false,
+      plugins: {
+        legend: {
+          position: 'top',
+        },
+        title: {
+          display: true,
+          text: 'Cantidad de Árboles por GPS'
+        }
+      }
+    }
+  });
+</script>
+<br>
+<br>
+<div  style="width: 15%; margin: 0 auto;">
+  <canvas id="Muestra" width="420" height="420"></canvas>
+</div>
+<script>
+  const ctx5 = document.getElementById('Muestra');
+
+  new Chart(ctx5, {
+    type: 'bar',
+    data: {
+      labels: {{muestra_labels|safe}},
+      datasets: [{
+        label: 'Cantidad de Muestras',
+        data: {{muestra_data|safe}},
+        backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4CAF50', '#FFA726'],
+        borderWidth: 1
+      }]
+    },
+   options: {
+      responsive: false,
+      plugins: {
+        legend: { position: 'top' },
+        title: {
+          display: true,
+          text: 'Número de Muestras según el Valor de Cobertura'
+        }
+      }
+    }
+  });
+</script>
+<br>
+<br>
+
+<div style="width: 17%; margin: 0 auto;">
+  <canvas id="Muestra1" width="450" height="450"></canvas>
+</div>
+
+<script>
+  const ctx6 = document.getElementById('Muestra1');
+  new Chart(ctx6, {
+    type: 'pie',
+    data: {
+      labels: {{ cobertura_labels|safe }},
+      datasets: [{
+        label: 'Cobertura de Muestras',
+        data: {{ cobertura_data|safe }},
+        backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4CAF50', '#FFA726'],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: false,
+      plugins: {
+        legend: { position: 'top' },
+        title: {
+          display: true,
+          text: 'Coberturas al en total %'
+        }
+      }
+    }
+  });
+</script>
+<br>
+<br>
+<div style="width: 20%; margin: 0 auto;">
+  <canvas id="CalidadAire" width="450" height="450"></canvas>
+</div>
+
+<script>
+  const ctx7 = document.getElementById('CalidadAire');
+  new Chart(ctx7, {
+    type: 'line',
+    data: {
+      labels: {{ calidad_labels|safe }},
+      datasets: [{
+        label: 'Nivel de Polución',
+        data: {{ calidad_data|safe }},
+        backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4CAF50', '#FFA726'],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: false,
+      plugins: {
+        legend: { position: 'top' },
+        title: {
+          display: true,
+          text: 'Cantidad de Muestras por Nivel de Polución'
+        }
+      }
+    }
+  });
+</script>
+<br>
+<br>
+<div style="width: 18%; margin: 0 auto;">
+    <canvas id="calidadAireGrafico" width="450" height="450"></canvas>
+</div>
+
+<script>
+  const ctx8 = document.getElementById('calidadAireGrafico');
+  new Chart(ctx8, {
+    type: 'bar',
+    data: {
+      labels: {{ muestra_labels|safe }},
+      datasets: [{
+        label: 'Cantidad de Muestras',
+        data: {{ muestra_data|safe }},
+        backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4CAF50', '#FFA726'],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: false,
+      plugins: {
+        legend: { position: 'top' },
+        title: {
+          display: true,
+          text: 'Cantidad de Muestras por Nivel de Polución'
+        }
+      }
+    }
+  });
+</script>
+<br>
+<br>
+<div style="width: 29%; margin: 0 auto;">
+    <canvas id="tendenciaGrafico" width="450" height="450"></canvas>
+</div>
+<script>
+    const ctx9 = document.getElementById('tendenciaGrafico');
+
+    new Chart(ctx9, {
+        type: 'pie',  // Gráfico de pastel para visualizar proporciones
+        data: {
+            labels: {{ tendencia_labels|safe }},
+            datasets: [{
+                label: 'Cantidad de Zonas por Tendencia',
+                data: {{ tendencia_data|safe }},
+                backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#FFA726'],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'top' },
+                title: {
+                    display: true,
+                    text: 'Distribución de Zonas Urbanas por Tendencia de Calidad del Aire'
+                }
+            }
+        }
+    });
+</script>
+<br>
+<br>
+<div style="width: 27%; margin: 0 auto;">
+    <canvas id="zonaGrafico" width="550" height="550"></canvas>
+</div>
+<script>
+    const ctx = document.getElementById('zonaGrafico');
+
+    new Chart(ctx, {
+        type: 'bar',  // Gráfico de barras
+        data: {
+            labels: {{ zona_labels|safe }},  // Etiquetas de las zonas urbanas
+            datasets: [{
+                label: 'Cantidad de Estudios',
+                data: {{ zona_data|safe }},   // Número de estudios por zona
+                backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4CAF50', '#FFA726'],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'top' },
+                title: {
+                    display: true,
+                    text: 'Estudios Realizados por Zona Urbana'
+                }
+            }
+        }
+    });
+</script>
+
+
+
+
+
+
+
+{% endblock %}
+
+
+ 

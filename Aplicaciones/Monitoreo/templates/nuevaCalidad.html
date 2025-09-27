@@ -1,0 +1,56 @@
+{% extends "./plantilla.html" %}
+
+{% block contenido %}
+<div class="container d-flex justify-content-center mt-5">
+    <div class="col-md-6 offset-md-3">
+        <form action="/guardarCalidad/" id="frm_nuevo_calidad" method="post" class="p-4 border rounded bg-light">
+            <h3 class="text-center mb-4">Agregar Nueva Calidad de Aire</h3>
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="select_muestra" class="form-label"><b>Muestra:</b></label>
+                <select class="form-control" name="select_muestra" id="select_muestra" required>
+                    <option value="" disabled selected>Selecciona la cobertura de la muestra</option>
+                    {% for muestra in muestras %}
+                    <option value="{{ muestra.id }}">{{ muestra.cobertura }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="txt_nivel_polucion" class="form-label"><b>Nivel de Polución:</b></label>
+                <input type="text" class="form-control" name="txt_nivel_polucion" id="txt_nivel_polucion" placeholder="Ingrese el nivel de polución" required>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-success">Guardar</button>
+                <a href="/listadoCalidad/" class="btn btn-danger">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    $("#frm_nuevo_calidad").validate({
+        rules: {
+            "select_muestra": {
+                required: true
+            },
+            "txt_nivel_polucion": {
+                required: true,
+                minlength: 3
+            }
+        },
+        messages: {
+            "select_muestra": {
+                required: "Por favor, seleccione una muestra"
+            },
+            "txt_nivel_polucion": {
+                required: "Por favor, ingrese el nivel de polución",
+                minlength: "El nivel de polución debe tener al menos 3 caracteres"
+            }
+        }
+    });
+</script>
+
+{% endblock %}

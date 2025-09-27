@@ -1,0 +1,55 @@
+{% extends "./plantilla.html" %}
+
+{% block contenido %}
+<div class="container d-flex justify-content-center mt-5">
+    <div class="col-md-6 offset-md-3">
+        <form action="/procesarEdicionEspecie/" id="frm_editar_especie" method="post" class="p-4 border rounded bg-light">
+            <h3 class="text-center mb-4">Editar Especie</h3>
+            {% csrf_token %}
+            <input type="hidden" name="id" value="{{ especie.id }}">
+
+            <div class="mb-3">
+                <label for="txt_nombre" class="form-label"><b>Nombre:</b></label>
+                <input type="text" class="form-control" name="txt_nombre" id="txt_nombre" value="{{ especie.nombre }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="txt_sensibilidad" class="form-label"><b>Sensibilidad a la Contaminación:</b></label>
+                <input type="text" class="form-control" name="txt_sensibilidad" id="txt_sensibilidad" value="{{ especie.sensibilidad_contaminacion }}" required>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-warning">Editar</button>
+                <a href="/listadoEspecie/" class="btn btn-danger">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $("#frm_editar_especie").validate({
+            rules: {
+                "txt_nombre": {
+                    required: true,
+                    minlength: 2
+                },
+                "txt_sensibilidad": {
+                    required: true,
+                    minlength: 3
+                }
+            },
+            messages: {
+                "txt_nombre": {
+                    required: "Por favor, ingrese el nombre de la especie.",
+                    minlength: "El nombre debe tener al menos 2 caracteres."
+                },
+                "txt_sensibilidad": {
+                    required: "Por favor, ingrese el nivel de sensibilidad.",
+                    minlength: "La sensibilidad debe tener al menos 3 caracteres."
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

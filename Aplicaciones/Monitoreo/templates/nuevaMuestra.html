@@ -1,0 +1,73 @@
+{% extends "./plantilla.html" %}
+
+{% block contenido %}
+<div class="container d-flex justify-content-center mt-5">
+    <div class="col-md-6 offset-md-3">
+        <form action="/guardarMuestra/" id="frm_nueva_muestra" method="post" class="p-4 border rounded bg-light">
+            <h3 class="text-center mb-4">Agregar Nueva Muestra</h3>
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="select_arbol" class="form-label"><b>Ubicación GPS (Árbol):</b></label>
+                <select class="form-control" name="select_arbol" id="select_arbol" required>
+                    <option value="" disabled selected>Selecciona la ubicación</option>
+                    {% for arbol in arboles %}
+                    <option value="{{ arbol.id }}">{{ arbol.ubicacion_gps }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="txt_liquen_id" class="form-label"><b>Liquen ID:</b></label>
+                <input type="number" class="form-control" name="txt_liquen_id" id="txt_liquen_id" placeholder="Ingrese el ID del liquen" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="txt_cobertura" class="form-label"><b>Cobertura (%):</b></label>
+                <input type="number" class="form-control" name="txt_cobertura" id="txt_cobertura" step="0.01" min="0" max="100" placeholder="Ingrese la cobertura en porcentaje" required>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-success">Guardar</button>
+                <a href="/listadoMuestra/" class="btn btn-danger">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    $("#frm_nueva_muestra").validate({
+        rules: {
+            "select_arbol": {
+                required: true
+            },
+            "txt_liquen_id": {
+                required: true,
+                digits: true
+            },
+            "txt_cobertura": {
+                required: true,
+                number: true,
+                min: 0,
+                max: 100
+            }
+        },
+        messages: {
+            "select_arbol": {
+                required: "Por favor, seleccione un árbol"
+            },
+            "txt_liquen_id": {
+                required: "Por favor, ingrese el ID del liquen",
+                digits: "El ID debe ser un número entero"
+            },
+            "txt_cobertura": {
+                required: "Por favor, ingrese el porcentaje de cobertura",
+                number: "Por favor, ingrese un número válido",
+                min: "La cobertura no puede ser menor a 0%",
+                max: "La cobertura no puede ser mayor a 100%"
+            }
+        }
+    });
+</script>
+
+{% endblock %}

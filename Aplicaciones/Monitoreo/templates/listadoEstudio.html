@@ -1,0 +1,45 @@
+{% extends "./plantilla.html" %}
+{% block contenido %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-11 offset-md-3">
+            <h3 class="text-center mb-4">Listado de Estudios</h3>
+            <table class="table table-bordered table-striped table-hover" id="mitablaEstudios">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>ZONA URBANA</th>
+                        <th>FECHA</th>
+                        <th>TENDENCIA</th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for estudio in estudios %}
+                        <tr>
+                            <td>{{ estudio.id }}</td>
+                            <td>{{ estudio.zona_urbana }}</td>
+                            <td>{{ estudio.fecha }}</td>
+                            <td>{{ estudio.tendencia }}</td>
+                            <td>
+                                <a href="/editarEstudio/{{ estudio.id }}" class="btn btn-primary btn-sm">Editar</a>
+                                <a onclick="return confirmDelete('{{ estudio.id }}', 'estudio');" href="#" class="btn btn-danger btn-sm">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $('#mitablaEstudios').DataTable();
+    });
+
+    function confirmDelete(id, type) {
+        return confirm(`¿Estás seguro de que deseas eliminar este ${type} con ID ${id}? Esta acción no se puede deshacer.`);
+    }
+</script>
+{% endblock %}

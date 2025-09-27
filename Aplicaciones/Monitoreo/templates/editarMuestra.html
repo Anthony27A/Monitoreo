@@ -1,0 +1,72 @@
+{% extends "./plantilla.html" %}
+
+{% block contenido %}
+<div class="container d-flex justify-content-center mt-5">
+    <div class="col-md-6 offset-md-3">
+        <form action="/procesarEdicionMuestra/" id="frm_editar_muestra" method="post" class="p-4 border rounded bg-light">
+            <h3 class="text-center mb-4">Editar Muestra</h3>
+            {% csrf_token %}
+            <input type="hidden" name="id" value="{{ muestra.id }}">
+
+            <div class="mb-3">
+                <label for="txt_liquen_id" class="form-label"><b>ID de Liquen:</b></label>
+                <input type="number" class="form-control" name="txt_liquen_id" id="txt_liquen_id" value="{{ muestra.liquen_id }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="select_arbol" class="form-label"><b>Árbol (Ubicación GPS):</b></label>
+                <select class="form-control" name="select_arbol" id="select_arbol" required>
+                    <option value="" disabled>Selecciona un Árbol</option>
+                    {% for arbol in arboles %}
+                    <option value="{{ arbol.id }}" {% if arbol.id == muestra.arbol.id %}selected{% endif %}>{{ arbol.ubicacion_gps }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="txt_cobertura" class="form-label"><b>Cobertura (%):</b></label>
+                <input type="number" step="0.01" class="form-control" name="txt_cobertura" id="txt_cobertura" value="{{ muestra.cobertura }}" required>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-warning">Editar</button>
+                <a href="/listadoMuestras/" class="btn btn-danger">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $("#frm_editar_muestra").validate({
+            rules: {
+                "txt_liquen_id": {
+                    required: true,
+                    number: true,
+                    min: 1
+                },
+                "txt_cobertura": {
+                    required: true,
+                    number: true,
+                    min: 0,
+                    max: 100
+                }
+            },
+            messages: {
+                "txt_liquen_id": {
+                    required: "Por favor, ingresa el ID del liquen.",
+                    number: "El ID debe ser un número entero.",
+                    min: "El ID debe ser mayor a 0."
+                },
+                "txt_cobertura": {
+                    required: "Por favor, ingresa el porcentaje de cobertura.",
+                    number: "Debe ser un número decimal.",
+                    min: "El valor mínimo es 0%.",
+                    max: "El valor máximo es 100%."
+                }
+            }
+        });
+    });
+</script>
+
+{% endblock %}

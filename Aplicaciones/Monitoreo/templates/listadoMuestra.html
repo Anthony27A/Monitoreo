@@ -1,0 +1,47 @@
+{% extends "./plantilla.html" %}
+
+{% block contenido %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-11 offset-md-3">
+            <h3 class="text-center mb-4">Listado de Muestras</h3>
+            <table class="table table-bordered table-striped table-hover" id="mitablaMuestras">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Liquen ID</th>
+                        <th>Ubicación GPS (Árbol)</th>
+                        <th>Cobertura (%)</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for muestra in muestras %}
+                    <tr>
+                        <td>{{ muestra.id }}</td>
+                        <td>{{ muestra.liquen_id }}</td>
+                        <td>{{ muestra.arbol.ubicacion_gps }}</td>
+                        <td>{{ muestra.cobertura }}</td>
+                        <td>
+                            <a href="/editarMuestra/{{ muestra.id }}" class="btn btn-primary btn-sm">Editar</a>
+                            <a onclick="return confirmDelete('{{ muestra.id }}', 'muestra');" href="#" class="btn btn-danger btn-sm">Eliminar</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $('#mitablaMuestras').DataTable();
+    });
+
+    function confirmDelete(id, tipo) {
+        return confirm("¿Estás seguro de eliminar esta " + tipo + " con ID: " + id + "?");
+    }
+</script>
+
+{% endblock %}

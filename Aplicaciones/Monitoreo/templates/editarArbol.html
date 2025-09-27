@@ -1,0 +1,59 @@
+{% extends "./plantilla.html" %}
+
+{% block contenido %}
+<div class="container d-flex justify-content-center mt-5">
+    <div class="col-md-6 offset-md-3">
+        <form action="/procesarEdicionArbol/" id="frm_editar_arbol" method="post" class="p-4 border rounded bg-light">
+            <h3 class="text-center mb-4">Editar Árbol:</h3>
+            {% csrf_token %}
+            <input type="hidden" name="id" value="{{ arbol.id }}">
+
+            <div class="mb-3">
+                <label for="select_especie" class="form-label"><b>Especie:</b></label>
+                <select class="form-control" name="select_especie" id="select_especie" required>
+                    <option value="" disabled>Selecciona una Especie</option>
+                    {% for especie in especies %}
+                    <option value="{{ especie.id }}" {% if especie.id == arbol.especie.id %}selected{% endif %}>{{ especie.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="txt_ubicacion_gps" class="form-label"><b>Ubicación GPS:</b></label>
+                <input type="text" class="form-control" name="txt_ubicacion_gps" id="txt_ubicacion_gps" value="{{ arbol.ubicacion_gps }}" required>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-warning">Editar</button>
+                <a href="/listadoArbol/" class="btn btn-danger">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $("#frm_editar_arbol").validate({
+            rules: {
+                "select_especie": {
+                    required: true
+                },
+                "txt_ubicacion_gps": {
+                    required: true,
+                    minlength: 5
+                }
+            },
+            messages: {
+                "select_especie": {
+                    required: "Por favor, selecciona una especie."
+                },
+                "txt_ubicacion_gps": {
+                    required: "Por favor, ingresa la ubicación GPS.",
+                    minlength: "La ubicación debe tener al menos 5 caracteres."
+                }
+            }
+        });
+    });
+</script>
+
+{% endblock %}

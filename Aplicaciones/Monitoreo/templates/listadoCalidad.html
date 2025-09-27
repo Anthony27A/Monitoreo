@@ -1,0 +1,45 @@
+{% extends "./plantilla.html" %}
+
+{% block contenido %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-11 offset-md-3">
+            <h3 class="text-center mb-4">Listado de Calidad de Aire</h3>
+            <table class="table table-bordered table-striped table-hover" id="mitablaCalidadAire">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Muestra</th>
+                        <th>Nivel de Polución</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for calidad in calidades %}
+                    <tr>
+                        <td>{{ calidad.id }}</td>
+                        <td>{{ calidad.muestra.cobertura }}</td>
+                        <td>{{ calidad.nivel_polucion }}</td>
+                        <td>
+                            <a href="/editarCalidad/{{ calidad.id }}" class="btn btn-primary btn-sm">Editar</a>
+                            <a onclick="return confirmDelete('{{ calidad.id }}', 'calidad');" href="/eliminarCalidad/{{ calidad.id }}" class="btn btn-danger btn-sm">Eliminar</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $('#mitablaCalidadAire').DataTable();
+    });
+
+    function confirmDelete(id, tipo) {
+        return confirm("¿Estás seguro de eliminar esta " + tipo + " con ID: " + id + "?");
+    }
+</script>
+
+{% endblock %}

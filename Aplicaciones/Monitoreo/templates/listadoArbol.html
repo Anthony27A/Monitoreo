@@ -1,0 +1,44 @@
+{% extends "./plantilla.html" %}
+
+{% block contenido %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-11 offset-md-3">
+            <h3 class="text-center mb-4">Listado de Árboles</h3>
+            <table class="table table-bordered table-striped table-hover" id="mitablaArboles">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Especie</th>
+                        <th>Ubicación GPS</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for arbol in arboles %}
+                    <tr>
+                        <td>{{ arbol.id }}</td>
+                        <td>{{ arbol.especie.nombre }}</td>
+                        <td>{{ arbol.ubicacion_gps }}</td>
+                        <td>
+                            <a href="/editarArbol/{{ arbol.id }}" class="btn btn-primary btn-sm">Editar</a>
+                            <a onclick="return confirmDelete('{{ arbol.id }}', 'árbol');" href="#" class="btn btn-danger btn-sm">Eliminar</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $('#mitablaArboles').DataTable();
+    });
+
+    function confirmDelete(id, tipo) {
+        return confirm("¿Estás seguro de eliminar este " + tipo + " con ID: " + id + "?");
+    }
+</script>
+{% endblock %}

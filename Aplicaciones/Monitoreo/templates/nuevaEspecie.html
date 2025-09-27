@@ -1,0 +1,51 @@
+{% extends "./plantilla.html" %}
+{% block contenido %}
+<div class="container d-flex justify-content-center mt-5">
+    <div class="col-md-6 offset-md-3">
+        <form action="/guardarEspecie/" id="frm_nueva_especie" method="post" class="p-4 border rounded bg-light">
+            <h3 class="text-center mb-4">Agregar Nueva Especie</h3>
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="txt_nombre" class="form-label"><b>Nombre:</b></label>
+                <input type="text" class="form-control" name="txt_nombre" id="txt_nombre" placeholder="Ingrese el nombre" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="txt_sensibilidad" class="form-label"><b>Sensibilidad a la Contaminación:</b></label>
+                <input type="text" class="form-control" name="txt_sensibilidad" id="txt_sensibilidad" placeholder="Ingrese el nivel de sensibilidad" required>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-success">Guardar</button>
+                <a href="/listadoEspecie/" class="btn btn-danger">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    $("#frm_nueva_especie").validate({
+        rules: {
+            "txt_nombre": {
+                required: true,
+                minlength: 3
+            },
+            "txt_sensibilidad": {
+                required: true,
+                minlength: 3
+            }
+        },
+        messages: {
+            "txt_nombre": {
+                required: "Por favor ingrese el nombre de la especie",
+                minlength: "El nombre debe tener al menos 3 caracteres"
+            },
+            "txt_sensibilidad": {
+                required: "Por favor ingrese el nivel de sensibilidad",
+                minlength: "La sensibilidad debe tener al menos 3 caracteres"
+            }
+        }
+    });
+</script>
+{% endblock %}

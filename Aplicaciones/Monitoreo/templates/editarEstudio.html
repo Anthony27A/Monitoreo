@@ -1,0 +1,66 @@
+{% extends "./plantilla.html" %}
+
+{% block contenido %}
+<div class="container d-flex justify-content-center mt-5">
+    <div class="col-md-6 offset-md-3">
+        <form action="/procesarEdicionEstudio/" id="frm_editar_estudio" method="post" class="p-4 border rounded bg-light">
+            <h3 class="text-center mb-4">Editar Estudio</h3>
+            {% csrf_token %}
+            <input type="hidden" name="id" value="{{ estudio.id }}">
+
+            <div class="mb-3">
+                <label for="txt_zona_urbana" class="form-label"><b>Zona Urbana:</b></label>
+                <input type="text" class="form-control" name="txt_zona_urbana" id="txt_zona_urbana" value="{{ estudio.zona_urbana }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="txt_fecha" class="form-label"><b>Fecha:</b></label>
+                <input type="date" class="form-control" name="txt_fecha" id="txt_fecha" value="{{ estudio.fecha|date:'Y-m-d' }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="txt_tendencia" class="form-label"><b>Tendencia:</b></label>
+                <input type="text" class="form-control" name="txt_tendencia" id="txt_tendencia" value="{{ estudio.tendencia }}" required>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-warning">Editar</button>
+                <a href="/listadoEstudio/" class="btn btn-danger">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $("#frm_editar_estudio").validate({
+            rules: {
+                "txt_zona_urbana": {
+                    required: true,
+                    maxlength: 100
+                },
+                "txt_fecha": {
+                    required: true
+                },
+                "txt_tendencia": {
+                    required: true,
+                    maxlength: 100
+                }
+            },
+            messages: {
+                "txt_zona_urbana": {
+                    required: "Por favor, ingrese la zona urbana.",
+                    maxlength: "La zona urbana no debe exceder los 100 caracteres."
+                },
+                "txt_fecha": {
+                    required: "Por favor, ingrese la fecha."
+                },
+                "txt_tendencia": {
+                    required: "Por favor, ingrese la tendencia.",
+                    maxlength: "La tendencia no debe exceder los 100 caracteres."
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}
